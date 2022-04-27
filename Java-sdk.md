@@ -117,10 +117,10 @@ import okhttp3.*;
     invoiceUpload.var2 = "INV0000000001"; 
     invoiceUpload.var3 = "Invoice"; 
 
-// attach your invoice with file params 
+// attach your invoice with file path & fileName
 
     invoiceUpload.file = new File("/Users/ashish.kumar/Desktop/productNeeote.pdf"); 
-    invoiceUpload.fileName = new File ("productNote.pdeeeef"); 
+    invoiceUpload.fileName = new File ("productNote.pdf"); 
  
     invoiceObj.hash = hashForUdfUpdateApi;
     String invoiceUpdateStatus = invoiceObj.updateInvoice();
