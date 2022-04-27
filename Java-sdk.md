@@ -123,4 +123,4 @@ import okhttp3.*;
     String invoiceUpdateStatus = invoiceObj.updateInvoice();
 
 **Note**
-File size to be uploaded shouldn't be exceed to 2MB.
+File size to be uploaded shouldn't be exceeded to 2MB.
