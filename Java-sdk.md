@@ -6,7 +6,7 @@ Steps to integrate with sdk
 e.g. open java-sdk in maven post downloading the sdk.
 Follow below in the class you want to integrate with:
 
-Import PayU package 
+1). Import PayU package 
 ```
 import com.payu.*;
  
