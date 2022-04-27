@@ -9,7 +9,6 @@ Follow below in the class you want to integrate with:
 Import PayU package 
 ```
 import com.payu.*;
-import okhttp3.*; 
  
 ```
 
