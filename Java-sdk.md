@@ -12,13 +12,11 @@ import com.payu.*;
  
 ```
 
-**Steps to integrate**
-
-1). Create an object for PayUClient : 
+2). Create an object for PayUClient : 
 
     PayuClient payuClient = PayuClient.init('<payu_key>', '<payu_salt>'); 
 
-2). Pass params for generating hash to authenticate a transaction : 
+3). Pass params for generating hash to authenticate a transaction : 
  
     HasherParams hasherParams = new HashParams.Builder() 
 
@@ -37,12 +35,12 @@ import com.payu.*;
     String hashStr = payuClient.hasher.generateHash(hashParams); 
 
 
-3). Import package for http request
+4). Import package for http request
 ```
 import okhttp3.*; 
  
 ```
-4). Create hash for update udf API
+5). Create hash for update udf API
 
     PayuAPIHash udfUpdateHash = new  PayuAPIHash(); 
     udfUpdateHash.key = payuClient.hasher.yourKey);  
@@ -51,7 +49,7 @@ import okhttp3.*;
     e.g. 
     String hashForUdfUpdateApi =  udfUpdateHash.generateHashForUdfUpdteApi(); 
 
-5). Create UDF update API with params: 
+6). Create UDF update API with params: 
 
     PayuUdfs udfUpdate = new PayuUdfs(); 
     udfUpdate.key = "yourKey"; 
@@ -64,7 +62,7 @@ import okhttp3.*;
     udfUpdate.environment = "Test"; 
     udfUpdate.hash = hashForUdfUpdateApi; 
 
-6). Reverse hash calculation:  
+7). Reverse hash calculation:  
 
     String reverseHash = "<payuHash>" // hash received after payment from payu 
 
@@ -98,7 +96,7 @@ import okhttp3.*;
 
     boolean isVerified = payuClient.hasher.validateHash(reverse_hash, txnStatus, hashParams);``` 
 
-7). Calculate hash for uploading invoice :
+8). Calculate hash for uploading invoice :
 
     PayuAPIHash hashInvoice = new  PayuAPIHash(); 
     hashInvoice.key = payuClient.hasher.yourKey();
@@ -107,7 +105,7 @@ import okhttp3.*;
     hashForUdfUpdateApi =  hashInvoice.generateHashForInvoiceUploadApi();
 
 
-8). Call to upload invoice through SDK:
+9). Call to upload invoice through SDK:
 
     PayuUpdateInvoice invoiceUpload = new PayuUpdateInvoice(); 
     invoiceUpload.key = "DGy1hY"; 
