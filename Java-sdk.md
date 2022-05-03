@@ -59,6 +59,9 @@ import okhttp3.*;
     udfUpdate.var4 = "434343"; 
     udfUpdate.var5 = "Abcd123"; 
     udfUpdate.var6 = "INV0000000dd0599100"; 
+
+// Set environment as "Test" for testing the flow & environment="Production" before moving to live
+
     udfUpdate.environment = "Test"; 
     udfUpdate.hash = hashForUdfUpdateApi; 
 
